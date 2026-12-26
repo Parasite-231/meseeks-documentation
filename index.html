@@ -1,0 +1,1619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MeSeeks technical documentation and developer guide.">
+<title>MeSeeks | Technical Documentation</title>
+
+<style>
+:root {
+  --bg:#f5f7fb;
+  --surface:#fff;
+  --ink:#19243a;
+  --muted:#718096;
+  --primary:#5369e8;
+  --soft:#edf0ff;
+  --border:#e5e9f2;
+  --green:#168568;
+  --dark:#192747;
+  --radius:13px;
+  --shadow:0 5px 22px rgba(35,49,85,.05);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:14px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+
+.progress{
+  height:3px;
+  width:0;
+  background:var(--primary);
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  transition:width .1s;
+}
+
+.top-inner{
+  max-width:1380px;
+  margin:auto;
+  padding:12px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand{
+  font-size:21px;
+  font-weight:850;
+  letter-spacing:-1px;
+  color:var(--ink);
+}
+
+.brand span{color:var(--primary)}
+
+.top-links{
+  display:flex;
+  gap:22px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.top-links a{color:var(--muted)}
+
+.hero{
+  background:
+    radial-gradient(circle at 85% 20%,rgba(119,145,255,.3),transparent 32%),
+    linear-gradient(120deg,#182447,#293b78 70%,#465bb4);
+  color:white;
+  padding:65px 28px 75px;
+}
+
+.hero-inner{max-width:1250px;margin:auto}
+
+.eyebrow{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  color:#dce4ff;
+  border:1px solid #ffffff40;
+  border-radius:30px;
+  padding:6px 11px;
+  display:inline-block;
+}
+
+.hero h1{
+  font-size:clamp(42px,7vw,67px);
+  line-height:1.05;
+  letter-spacing:-3px;
+  margin:20px 0 12px;
+}
+
+.hero p{
+  max-width:650px;
+  font-size:16px;
+  line-height:1.8;
+  color:#dce4f9;
+}
+
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
+}
+
+.btn{
+  display:inline-block;
+  padding:10px 17px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:750;
+}
+
+.btn-white{background:white;color:#293b78}
+.btn-border{border:1px solid #ffffff66;color:white}
+
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tag{
+  background:#ffffff17;
+  border:1px solid #ffffff30;
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:10px;
+  color:#edf0ff;
+  font-weight:700;
+}
+
+/* MAIN LAYOUT */
+
+.layout{
+  max-width:1380px;
+  margin:-25px auto 65px;
+  padding:0 28px;
+  display:grid;
+  grid-template-columns:235px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+}
+
+.sidebar{
+  position:sticky;
+  top:82px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:17px 13px;
+  box-shadow:var(--shadow);
+  max-height:calc(100vh - 100px);
+  overflow-y:auto;
+}
+
+.sidebar-title{
+  font-size:10px;
+  font-weight:850;
+  color:var(--muted);
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:0 9px;
+}
+
+.sidebar a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 9px;
+  margin:2px 0;
+  border-radius:7px;
+  font-size:11px;
+  color:#5b6880;
+  font-weight:650;
+}
+
+.sidebar a.active{
+  background:var(--soft);
+  color:var(--primary);
+  border-left:3px solid var(--primary);
+}
+
+.sidebar a:hover{
+  background:#f5f6ff;
+  text-decoration:none;
+}
+
+.nav-number{
+  font-size:10px;
+  color:#a0a9ba;
+  font-weight:800;
+}
+
+.nav-search{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:9px;
+  margin:10px 0 12px;
+  outline:none;
+  font:inherit;
+  font-size:11px;
+}
+
+.nav-search:focus{border-color:var(--primary)}
+
+.mobile-nav{
+  display:none;
+  width:100%;
+  padding:11px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:white;
+  font:inherit;
+  font-size:12px;
+}
+
+/* DOCUMENTATION MAP */
+
+.doc-map{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:27px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:90px;
+}
+
+.map-header{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:flex-start;
+  margin-bottom:20px;
+}
+
+.map-header h2{margin:0;font-size:22px}
+.map-header p{margin:5px 0 0;color:var(--muted);font-size:12px}
+
+.map-label{
+  font-size:10px;
+  font-weight:800;
+  color:var(--primary);
+  background:var(--soft);
+  padding:6px 10px;
+  border-radius:5px;
+  white-space:nowrap;
+}
+
+.map-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.map-card{
+  display:flex;
+  flex-direction:column;
+  min-height:125px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--ink);
+  transition:.2s ease;
+  position:relative;
+}
+
+.map-card:hover{
+  transform:translateY(-3px);
+  border-color:#aebaff;
+  background:#fafaff;
+  box-shadow:0 7px 18px #5369e814;
+  text-decoration:none;
+}
+
+.map-card .map-num{
+  color:var(--primary);
+  font-size:10px;
+  font-weight:850;
+  margin-bottom:8px;
+}
+
+.map-card strong{font-size:13px}
+.map-card small{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.map-card .arrow{
+  position:absolute;
+  right:13px;
+  top:12px;
+  color:#9ba6ba;
+  font-size:15px;
+}
+
+.map-footer{
+  margin-top:17px;
+  background:#f5f6ff;
+  border-radius:8px;
+  padding:12px;
+  color:#59678b;
+  font-size:11px;
+}
+
+/* READING PATH */
+
+.reading-path{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-top:18px;
+}
+
+.path-item{
+  background:#f4f5fa;
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:7px 10px;
+  font-size:10px;
+  color:#55627b;
+  font-weight:750;
+}
+
+.path-arrow{color:#a3abc0;font-size:13px}
+
+/* SECTIONS */
+
+main{min-width:0}
+
+section.content-section{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:29px;
+  margin-bottom:19px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:90px;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.section-head h2{margin:0;font-size:22px;letter-spacing:-.6px}
+.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
+
+.section-badge{
+  background:var(--soft);
+  color:var(--primary);
+  border-radius:6px;
+  padding:5px 9px;
+  font-size:10px;
+  font-weight:850;
+  height:max-content;
+}
+
+h3{font-size:14px;margin:23px 0 10px}
+p{color:#59677c;margin:0 0 12px}
+.lead{font-size:15px;line-height:1.8;color:#354258}
+
+.quick-stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:11px;
+  margin:20px 0;
+}
+
+.stat{
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:15px;
+}
+
+.stat strong{display:block;font-size:22px}
+.stat span{font-size:10px;color:var(--muted)}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  margin-top:15px;
+}
+
+.card{
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+
+.card-icon{
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border-radius:7px;
+  background:var(--soft);
+  color:var(--primary);
+  font-weight:850;
+  font-size:11px;
+  margin-bottom:10px;
+}
+
+.card strong{font-size:12px;display:block;margin-bottom:5px}
+.card p{font-size:11px;margin:0;line-height:1.7}
+
+.workflow{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:9px;
+  margin-top:20px;
+}
+
+.step{
+  padding:14px 11px;
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+
+.step small{color:var(--primary);font-size:10px;font-weight:850}
+.step strong{display:block;font-size:11px;margin:7px 0}
+.step p{font-size:10px;margin:0}
+
+.tech-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:17px;
+}
+
+.tech{
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:15px;
+}
+
+.tech small{
+  font-size:9px;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--muted);
+}
+
+.tech strong{display:block;font-size:15px;margin:7px 0}
+.tech p{font-size:10px;margin:0}
+
+.notice{
+  background:#f0f2ff;
+  border-left:3px solid var(--primary);
+  border-radius:0 7px 7px 0;
+  padding:12px 15px;
+  font-size:11px;
+  color:#4d5c94;
+  margin:16px 0;
+}
+
+.notice strong{color:#3549ae}
+
+/* ARCHITECTURE */
+
+.diagram{
+  background:#f8f9fd;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:20px;
+  margin:18px 0;
+  overflow-x:auto;
+}
+
+.diagram-title{
+  text-align:center;
+  font-size:10px;
+  color:var(--muted);
+  font-weight:850;
+  letter-spacing:1px;
+  margin-bottom:18px;
+}
+
+.arch-box{
+  text-align:center;
+  padding:14px;
+  background:white;
+  border:1px solid #dfe4f1;
+  border-radius:8px;
+}
+
+.arch-box.primary{background:#273b7e;color:white}
+.arch-box strong{display:block;font-size:12px}
+.arch-box span{font-size:10px;color:var(--muted)}
+.arch-box.primary span{color:#dbe3ff}
+
+.arch-layer{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  max-width:700px;
+  margin:12px auto;
+}
+
+.connector{text-align:center;color:var(--primary);font-size:20px}
+
+.backend{
+  max-width:480px;
+  margin:auto;
+  padding:15px;
+  background:#e9edff;
+  border:1px solid #ccd4ff;
+  border-radius:8px;
+  text-align:center;
+}
+
+.backend strong{display:block;color:#3549ad;font-size:12px}
+.backend span{font-size:10px;color:#6875aa}
+
+.operations{
+  max-width:600px;
+  text-align:center;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin:12px auto;
+  background:white;
+}
+
+.operations strong{display:block;font-size:11px}
+.operations span{font-size:10px;color:var(--muted)}
+
+/* DATABASE */
+
+.database-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+
+.db-card{
+  border:1px solid var(--border);
+  border-radius:9px;
+  overflow:hidden;
+}
+
+.db-card h4{
+  margin:0;
+  background:#273b7e;
+  color:white;
+  padding:10px;
+  font-size:10px;
+}
+
+.db-card ul{padding:8px 25px;font-size:10px;color:#58667c}
+.db-card li{margin:4px 0}
+
+.relationships{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin-top:15px;
+}
+
+.relation{
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#f8f9fc;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.relation strong{color:var(--ink)}
+
+/* SETUP */
+
+pre{
+  background:#151c2d;
+  color:#e5eaf5;
+  border-radius:8px;
+  padding:16px;
+  overflow-x:auto;
+  font-size:11px;
+  line-height:1.8;
+}
+
+code{font-family:Consolas,monospace}
+
+.setup-step{
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.setup-step:last-child{border:0}
+.setup-step h3{margin:0 0 7px;font-size:12px}
+.setup-step p{font-size:11px}
+
+.repo-list{display:grid;gap:10px;margin-top:15px}
+
+.repo{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--ink);
+}
+
+.repo strong{font-size:12px}
+.repo span{display:block;color:var(--muted);font-size:10px}
+.repo-action{font-size:10px;color:var(--primary);font-weight:850}
+
+/* FOOTER & BACK TO TOP */
+
+.footer{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.back-top{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:90;
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:10px;
+  background:var(--primary);
+  color:white;
+  font-size:19px;
+  cursor:pointer;
+  box-shadow:0 5px 18px #5369e844;
+  display:none;
+}
+
+.back-top.show{display:block}
+.back-top:hover{background:#354bc6}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;max-height:none}
+  .sidebar nav{display:grid;grid-template-columns:repeat(3,1fr)}
+  .map-grid{grid-template-columns:repeat(2,1fr)}
+  .tech-grid{grid-template-columns:repeat(2,1fr)}
+  .workflow{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:650px){
+  .top-inner{padding:12px 17px;flex-wrap:wrap}
+  .top-links{overflow-x:auto;width:100%;gap:17px}
+  .hero{padding:48px 19px 65px}
+  .layout{padding:0 12px}
+  .sidebar{display:none}
+  .mobile-nav{display:block;margin-bottom:15px}
+  .doc-map,section.content-section{padding:20px 16px}
+  .map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quick-stats{grid-template-columns:repeat(2,1fr)}
+  .grid,.database-grid,.relationships{grid-template-columns:1fr}
+  .workflow{grid-template-columns:repeat(2,1fr)}
+  .arch-layer{grid-template-columns:1fr}
+  .section-head h2{font-size:19px}
+}
+
+@media(max-width:390px){
+  .map-grid,.workflow,.tech-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="top-inner">
+    <a href="#top" class="brand">Me<span>Seeks</span></a>
+
+    <nav class="top-links">
+      <a href="#doc-map">Documentation map</a>
+      <a href="#features">Features</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#setup">Setup</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+
+    <span class="eyebrow">PROJECT DOCUMENTATION / WEB APPLICATION</span>
+
+    <h1>MeSeeks</h1>
+
+    <p>
+      A household service marketplace connecting customers
+      with skilled workers for home maintenance, repairs,
+      and everyday domestic services.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-white" href="#doc-map">Explore documentation →</a>
+      <a class="btn btn-border"
+         href="https://github.com/507S/MeSeeks"
+         target="_blank" rel="noopener noreferrer">
+        View source code ↗
+      </a>
+    </div>
+
+    <div class="tags">
+      <span class="tag">React.js</span>
+      <span class="tag">Express.js</span>
+      <span class="tag">MongoDB</span>
+      <span class="tag">Bootstrap</span>
+      <span class="tag">JavaScript</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="layout">
+
+<!-- DESKTOP SIDEBAR -->
+
+<aside class="sidebar">
+  <div class="sidebar-title">Documentation navigation</div>
+
+  <input type="search" id="navSearch"
+         class="nav-search"
+         placeholder="Search sections..."
+         aria-label="Search documentation sections">
+
+  <nav id="sidebarNav">
+    <a href="#overview"><span class="nav-number">01</span> Overview</a>
+    <a href="#objectives"><span class="nav-number">02</span> Objectives</a>
+    <a href="#workflow"><span class="nav-number">03</span> User workflow</a>
+    <a href="#features"><span class="nav-number">04</span> Features</a>
+    <a href="#technology"><span class="nav-number">05</span> Technology stack</a>
+    <a href="#architecture"><span class="nav-number">06</span> Architecture</a>
+    <a href="#database"><span class="nav-number">07</span> Database design</a>
+    <a href="#setup"><span class="nav-number">08</span> Setup guide</a>
+    <a href="#repositories"><span class="nav-number">09</span> Repositories</a>
+    <a href="#improvements"><span class="nav-number">10</span> Future scope</a>
+    <a href="#contributors"><span class="nav-number">11</span> Contributors</a>
+  </nav>
+</aside>
+
+<main>
+
+<!-- MOBILE NAVIGATION -->
+
+<select class="mobile-nav" id="mobileNav"
+        aria-label="Jump to documentation section">
+  <option value="">Jump to a section...</option>
+  <option value="#doc-map">Documentation map</option>
+  <option value="#overview">01 — Overview</option>
+  <option value="#objectives">02 — Objectives</option>
+  <option value="#workflow">03 — User workflow</option>
+  <option value="#features">04 — Features</option>
+  <option value="#technology">05 — Technology stack</option>
+  <option value="#architecture">06 — Architecture</option>
+  <option value="#database">07 — Database design</option>
+  <option value="#setup">08 — Setup guide</option>
+  <option value="#repositories">09 — Repositories</option>
+  <option value="#improvements">10 — Future scope</option>
+  <option value="#contributors">11 — Contributors</option>
+</select>
+
+<!-- INTERACTIVE DOCUMENTATION MAP -->
+
+<div class="doc-map" id="doc-map">
+
+  <div class="map-header">
+    <div>
+      <h2>Explore the documentation</h2>
+      <p>Choose a topic to jump directly to the relevant section.</p>
+    </div>
+    <span class="map-label">11 SECTIONS</span>
+  </div>
+
+  <div class="map-grid">
+
+    <a class="map-card" href="#overview">
+      <span class="map-num">01 / INTRODUCTION</span>
+      <strong>Project overview</strong>
+      <small>What MeSeeks is and who it serves.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="map-card" href="#objectives">
+      <span class="map-num">02 / PURPOSE</span>
+      <strong>Project objectives</strong>
+      <small>Goals and intended platform benefits.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="map-card" href="#workflow">
+      <span class="map-num">03 / PROCESS</span>
+      <strong>User workflow</strong>
+      <small>How customers interact with the platform.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="map-card" href="#features">
+      <span class="map-num">04 / FUNCTIONALITY</span>
+      <strong>Core features</strong>
+      <small>Platform capabilities and user roles.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="map-card" href="#technology">
+      <span class="map-num">05 / DEVELOPMENT</span>
+      <strong>Technology stack</strong>
+      <small>Frameworks, tools, and technologies.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="map-card" href="#architecture">
+      <span class="map-num">06 / SYSTEM DESIGN</span>
+      <strong>System architecture</strong>
+      <small>Frontend, backend, and data layers.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="map-card" href="#database">
+      <span class="map-num">07 / DATA DESIGN</span>
+      <strong>Database design</strong>
+      <small>Entities, attributes, and relationships.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="map-card" href="#setup">
+      <span class="map-num">08 / DEVELOPER GUIDE</span>
+      <strong>Local setup guide</strong>
+      <small>Prerequisites, installation, and execution.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="map-card" href="#repositories">
+      <span class="map-num">09 / SOURCE CODE</span>
+      <strong>Repositories</strong>
+      <small>Frontend and backend GitHub links.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="map-card" href="#improvements">
+      <span class="map-num">10 / ROADMAP</span>
+      <strong>Future improvements</strong>
+      <small>Potential enhancements and documentation gaps.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="map-card" href="#contributors">
+      <span class="map-num">11 / TEAM</span>
+      <strong>Contributors</strong>
+      <small>Project team and contact information.</small>
+      <span class="arrow">↗</span>
+    </a>
+
+  </div>
+
+  <div class="map-footer">
+    <strong>Suggested reading path:</strong>
+    Start with the product overview, explore the features,
+    understand the architecture and database, then follow
+    the setup guide to run the application.
+  </div>
+
+  <div class="reading-path">
+    <span class="path-item">Overview</span>
+    <span class="path-arrow">→</span>
+    <span class="path-item">Features</span>
+    <span class="path-arrow">→</span>
+    <span class="path-item">Architecture</span>
+    <span class="path-arrow">→</span>
+    <span class="path-item">Database</span>
+    <span class="path-arrow">→</span>
+    <span class="path-item">Setup</span>
+  </div>
+
+</div>
+
+<!-- 01 OVERVIEW -->
+
+<section class="content-section" id="overview">
+  <div class="section-head">
+    <div>
+      <h2>Project overview</h2>
+      <p>01 / Introduction</p>
+    </div>
+    <span class="section-badge">OVERVIEW</span>
+  </div>
+
+  <p class="lead">
+    MeSeeks is a web-based service marketplace designed to simplify
+    how households discover and hire workers for everyday services.
+  </p>
+
+  <p>
+    From plumbing and electrical repairs to appliance maintenance
+    and domestic assistance, the platform brings customers and
+    service providers together through a unified online experience.
+    Customers can explore services, select workers, and share
+    feedback, while administrators manage platform accounts and
+    worker interactions.
+  </p>
+
+  <div class="quick-stats">
+    <div class="stat"><strong>03</strong><span>Platform interfaces</span></div>
+    <div class="stat"><strong>04</strong><span>Core technologies</span></div>
+    <div class="stat"><strong>06</strong><span>Conceptual data entities</span></div>
+    <div class="stat"><strong>02</strong><span>Source repositories</span></div>
+  </div>
+
+  <h3>Platform at a glance</h3>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">01</div>
+      <strong>Customers</strong>
+      <p>Discover household services, select workers, and
+      provide feedback about their service experience.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <strong>Service providers</strong>
+      <p>Maintain worker accounts and participate in
+      service-related activities.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <strong>Administrators</strong>
+      <p>Manage accounts, moderate platform activity,
+      and communicate with workers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 OBJECTIVES -->
+
+<section class="content-section" id="objectives">
+  <div class="section-head">
+    <div><h2>Project objectives</h2><p>02 / Product goals</p></div>
+    <span class="section-badge">OBJECTIVES</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">01</div>
+      <strong>Simplify service discovery</strong>
+      <p>Provide a centralized platform for finding assistance
+      with common household tasks.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">02</div>
+      <strong>Create work opportunities</strong>
+      <p>Connect service providers with customers seeking
+      household and repair services.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">03</div>
+      <strong>Reduce coordination effort</strong>
+      <p>Make it easier for customers to discover and select
+      suitable workers.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">04</div>
+      <strong>Encourage service quality</strong>
+      <p>Include feedback, worker verification goals, and
+      payment options in the product concept.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 WORKFLOW -->
+
+<section class="content-section" id="workflow">
+  <div class="section-head">
+    <div><h2>How the platform works</h2><p>03 / User journey</p></div>
+    <span class="section-badge">WORKFLOW</span>
+  </div>
+
+  <p>The customer journey moves from account creation to
+  service selection and feedback.</p>
+
+  <div class="workflow">
+    <div class="step">
+      <small>STEP 01</small>
+      <strong>Account creation</strong>
+      <p>Customers and workers use their respective registration
+      and login interfaces.</p>
+    </div>
+
+    <div class="step">
+      <small>STEP 02</small>
+      <strong>Service discovery</strong>
+      <p>Customers select the household service they need.</p>
+    </div>
+
+    <div class="step">
+      <small>STEP 03</small>
+      <strong>Worker selection</strong>
+      <p>Customers browse and select a suitable available worker.</p>
+    </div>
+
+    <div class="step">
+      <small>STEP 04</small>
+      <strong>Coordination</strong>
+      <p>The platform supports communication between administrators
+      and workers.</p>
+    </div>
+
+    <div class="step">
+      <small>STEP 05</small>
+      <strong>Feedback</strong>
+      <p>Customers share feedback about their service experience.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Implementation distinction:</strong>
+    Negotiable pricing and payment options are product goals.
+    Specific payment-provider integrations and transaction
+    workflows are not established here.
+  </div>
+</section>
+
+<!-- 04 FEATURES -->
+
+<section class="content-section" id="features">
+  <div class="section-head">
+    <div><h2>Core features</h2><p>04 / Application capabilities</p></div>
+    <span class="section-badge">FEATURES</span>
+  </div>
+
+  <p>The application provides separate interfaces and
+  functionality for its three primary user roles.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">UI</div>
+      <strong>Role-based interfaces</strong>
+      <p>Separate customer, worker, and administrator areas.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">AC</div>
+      <strong>Account management</strong>
+      <p>Registration and login functionality for customers and workers.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">AU</div>
+      <strong>Administrator authentication</strong>
+      <p>Dedicated authentication for administrative access.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">SV</div>
+      <strong>Service and worker selection</strong>
+      <p>Interfaces for exploring household services and choosing workers.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">FB</div>
+      <strong>Customer feedback</strong>
+      <p>Customers can share feedback about services they receive.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">AD</div>
+      <strong>Administrative controls</strong>
+      <p>Admin panel functionality, including account banning.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">CM</div>
+      <strong>Admin–worker communication</strong>
+      <p>Communication channel between administrators and workers.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">VR</div>
+      <strong>Worker verification objective</strong>
+      <p>Worker verification is part of the platform's service-quality goals.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Documentation note:</strong>
+    The exact worker verification procedure should be specified
+    separately if implemented.
+  </div>
+</section>
+
+<!-- 05 TECHNOLOGY -->
+
+<section class="content-section" id="technology">
+  <div class="section-head">
+    <div><h2>Technology stack</h2><p>05 / Development technologies</p></div>
+    <span class="section-badge">TECH STACK</span>
+  </div>
+
+  <p>
+    MeSeeks uses a JavaScript-based web development stack,
+    combining a React frontend, Express backend, and MongoDB database.
+  </p>
+
+  <div class="tech-grid">
+    <div class="tech">
+      <small>Frontend</small>
+      <strong>React.js</strong>
+      <p>Client-side interfaces and interactions.</p>
+    </div>
+
+    <div class="tech">
+      <small>Backend</small>
+      <strong>Express.js</strong>
+      <p>Server-side requests and API layer.</p>
+    </div>
+
+    <div class="tech">
+      <small>Database</small>
+      <strong>MongoDB</strong>
+      <p>Document-oriented data storage.</p>
+    </div>
+
+    <div class="tech">
+      <small>CSS framework</small>
+      <strong>Bootstrap</strong>
+      <p>Responsive layouts and styling utilities.</p>
+    </div>
+  </div>
+
+  <h3>Development tools</h3>
+
+  <div class="grid">
+    <div class="card"><strong>Code editors</strong><p>Visual Studio Code and Sublime Text.</p></div>
+    <div class="card"><strong>Code quality</strong><p>ESLint for code linting and consistency.</p></div>
+    <div class="card"><strong>Version control</strong><p>Git and GitHub.</p></div>
+    <div class="card"><strong>UI resources</strong><p>Boxicons, Font Awesome, Flaticon, Color-Hex, Freepik, and image-editing tools.</p></div>
+  </div>
+
+  <p class="muted" style="margin-top:14px">
+    Learning and troubleshooting references included W3Schools
+    and Stack Overflow.
+  </p>
+</section>
+
+<!-- 06 ARCHITECTURE -->
+
+<section class="content-section" id="architecture">
+  <div class="section-head">
+    <div><h2>System architecture</h2><p>06 / Application structure</p></div>
+    <span class="section-badge">ARCHITECTURE</span>
+  </div>
+
+  <p class="lead">
+    MeSeeks follows a client-server architecture. The frontend
+    handles user interaction, the backend processes application
+    requests, and MongoDB provides persistent data storage.
+  </p>
+
+  <div class="diagram">
+    <div class="diagram-title">Logical system architecture</div>
+
+    <div class="arch-box primary">
+      <strong>React.js Frontend</strong>
+      <span>Web application interface</span>
+    </div>
+
+    <div class="connector">↓</div>
+
+    <div class="arch-layer">
+      <div class="arch-box">
+        <strong>Customer Interface</strong>
+        <span>Service discovery · Worker selection</span>
+      </div>
+      <div class="arch-box">
+        <strong>Worker Interface</strong>
+        <span>Worker account · Service activity</span>
+      </div>
+      <div class="arch-box">
+        <strong>Admin Interface</strong>
+        <span>Account management · Moderation</span>
+      </div>
+    </div>
+
+    <div class="connector">↓</div>
+
+    <div class="backend">
+      <strong>Express.js Backend</strong>
+      <span>API Routes · Request Handling · Application Logic</span>
+    </div>
+
+    <div class="connector">↓</div>
+
+    <div class="operations">
+      <strong>Application Operations</strong>
+      <span>Authentication · Service Selection · Worker Management · Feedback · Administration</span>
+    </div>
+
+    <div class="connector">↓</div>
+
+    <div class="arch-box primary">
+      <strong>MongoDB Database</strong>
+      <span>Persistent document-based storage</span>
+    </div>
+  </div>
+
+  <h3>Architecture components</h3>
+
+  <div class="grid">
+    <div class="card">
+      <strong>01. Frontend layer</strong>
+      <p>React.js renders customer, worker, and administrator
+      interfaces and handles user interactions.</p>
+    </div>
+
+    <div class="card">
+      <strong>02. Backend layer</strong>
+      <p>Express.js handles application requests and provides
+      the server-side API layer.</p>
+    </div>
+
+    <div class="card">
+      <strong>03. Data layer</strong>
+      <p>MongoDB stores application information using a
+      document-oriented data model.</p>
+    </div>
+
+    <div class="card">
+      <strong>04. Application operations</strong>
+      <p>Functionality includes authentication, service selection,
+      worker management, feedback, and administration.</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Architecture scope:</strong>
+    This diagram represents the logical architecture based on
+    the documented technology stack and platform roles.
+    Exact API routes, controller organization, and deployment
+    topology should be verified against the source code.
+  </div>
+</section>
+
+<!-- 07 DATABASE -->
+
+<section class="content-section" id="database">
+  <div class="section-head">
+    <div><h2>Database design</h2><p>07 / Data model</p></div>
+    <span class="section-badge">DATABASE</span>
+  </div>
+
+  <p class="lead">
+    MongoDB is used as the application's NoSQL document database.
+    The conceptual data model identifies six primary entities.
+  </p>
+
+  <div class="database-grid">
+
+    <div class="db-card">
+      <h4>CUSTOMERS</h4>
+      <ul>
+        <li>_id</li><li>name, email</li>
+        <li>password, contact</li><li>account status</li>
+      </ul>
+    </div>
+
+    <div class="db-card">
+      <h4>WORKERS</h4>
+      <ul>
+        <li>_id</li><li>name, email</li>
+        <li>skills, contact</li><li>availability, status</li>
+      </ul>
+    </div>
+
+    <div class="db-card">
+      <h4>SERVICE REQUESTS</h4>
+      <ul>
+        <li>_id</li><li>customer_id</li>
+        <li>worker_id, service_id</li><li>request details, status</li>
+      </ul>
+    </div>
+
+    <div class="db-card">
+      <h4>SERVICES</h4>
+      <ul>
+        <li>_id</li><li>service_name</li>
+        <li>description, category</li><li>service information</li>
+      </ul>
+    </div>
+
+    <div class="db-card">
+      <h4>FEEDBACK</h4>
+      <ul>
+        <li>_id</li><li>customer_id</li>
+        <li>worker_id, rating</li><li>feedback, created_at</li>
+      </ul>
+    </div>
+
+    <div class="db-card">
+      <h4>ADMINISTRATORS</h4>
+      <ul>
+        <li>_id</li><li>name, email</li>
+        <li>account credentials</li><li>administrative role</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h3>Conceptual entity relationships</h3>
+
+  <div class="relationships">
+    <div class="relation"><strong>Customer → Service Requests</strong><br>One customer can create multiple service requests.</div>
+    <div class="relation"><strong>Worker → Service Requests</strong><br>One worker can be associated with multiple requests.</div>
+    <div class="relation"><strong>Service → Service Requests</strong><br>A service category can be associated with multiple requests.</div>
+    <div class="relation"><strong>Customer → Feedback</strong><br>Customers can submit feedback about service experiences.</div>
+    <div class="relation"><strong>Administrators → Platform</strong><br>Administrators manage accounts and communicate with workers.</div>
+    <div class="relation"><strong>Feedback → Workers</strong><br>Feedback records identify the associated worker.</div>
+  </div>
+
+  <div class="notice">
+    <strong>Data model clarification:</strong>
+    This is a conceptual representation, not a verified physical
+    MongoDB schema. MongoDB stores documents rather than enforcing
+    relational foreign keys. Actual collections, fields, and
+    document structures should be checked against the implementation.
+  </div>
+</section>
+
+<!-- 08 SETUP -->
+
+<section class="content-section" id="setup">
+  <div class="section-head">
+    <div><h2>Local development setup</h2><p>08 / Installation and execution</p></div>
+    <span class="section-badge">SETUP GUIDE</span>
+  </div>
+
+  <p class="lead">
+    Follow this guide to clone, configure, and run the MeSeeks
+    frontend and backend on a local development machine.
+  </p>
+
+  <h3>Prerequisites</h3>
+
+  <div class="grid">
+    <div class="card"><strong>Node.js</strong><p>Version 16.13.1 or later, subject to dependency compatibility.</p></div>
+    <div class="card"><strong>npm</strong><p>Node.js package manager for dependency installation.</p></div>
+    <div class="card"><strong>MongoDB</strong><p>A local MongoDB instance or accessible database service.</p></div>
+    <div class="card"><strong>Development tools</strong><p>Git, internet access, and optionally MongoDB Compass.</p></div>
+  </div>
+
+  <div class="setup-step">
+    <h3>Step 01 — Clone the repositories</h3>
+    <p>Clone the frontend and backend into separate directories.</p>
+    <pre><code>git clone https://github.com/507S/MeSeeks.git
+
+git clone https://github.com/507S/MeSeeks-server.git</code></pre>
+  </div>
+
+  <div class="setup-step">
+    <h3>Step 02 — Install dependencies</h3>
+    <p>Install dependencies separately in both project directories.</p>
+    <pre><code># Frontend directory
+npm install
+
+# Backend directory
+npm install</code></pre>
+  </div>
+
+  <div class="setup-step">
+    <h3>Step 03 — Configure the backend</h3>
+    <p>Configure the MongoDB connection and required environment
+    variables according to the server repository.</p>
+    <div class="notice">
+      Do not commit database credentials or other secrets to version control.
+    </div>
+  </div>
+
+  <div class="setup-step">
+    <h3>Step 04 — Start the applications</h3>
+    <p>Open separate terminals for the frontend and backend.
+    The original project instructions use:</p>
+    <pre><code>npm start</code></pre>
+    <p>Run the command in the relevant project directory, after
+    confirming the startup scripts in package.json.</p>
+  </div>
+
+  <div class="setup-step">
+    <h3>Step 05 — Open the application</h3>
+    <p>When both applications are running and the frontend is
+    configured to communicate with the backend, visit:</p>
+    <pre><code>http://localhost:3000/home</code></pre>
+  </div>
+
+  <div class="notice">
+    <strong>Troubleshooting:</strong>
+    Check Node.js compatibility, dependencies, MongoDB availability,
+    environment variables, and startup scripts if the application
+    fails to start.
+  </div>
+</section>
+
+<!-- 09 REPOSITORIES -->
+
+<section class="content-section" id="repositories">
+  <div class="section-head">
+    <div><h2>Source code repositories</h2><p>09 / Codebase references</p></div>
+    <span class="section-badge">SOURCE CODE</span>
+  </div>
+
+  <p>
+    The project is maintained in separate GitHub repositories
+    for the frontend and backend applications.
+  </p>
+
+  <div class="repo-list">
+    <a class="repo" href="https://github.com/507S/MeSeeks"
+       target="_blank" rel="noopener noreferrer">
+      <div>
+        <strong>MeSeeks — Frontend</strong>
+        <span>React-based client application and user interface</span>
+      </div>
+      <div class="repo-action">VIEW ↗</div>
+    </a>
+
+    <a class="repo" href="https://github.com/507S/MeSeeks-server"
+       target="_blank" rel="noopener noreferrer">
+      <div>
+        <strong>MeSeeks-server — Backend</strong>
+        <span>Server-side application and API layer</span>
+      </div>
+      <div class="repo-action">VIEW ↗</div>
+    </a>
+  </div>
+</section>
+
+<!-- 10 FUTURE IMPROVEMENTS -->
+
+<section class="content-section" id="improvements">
+  <div class="section-head">
+    <div><h2>Future scope and improvements</h2><p>10 / Potential enhancements</p></div>
+    <span class="section-badge">ROADMAP</span>
+  </div>
+
+  <p>
+    The project was completed according to its original scope.
+    The following areas represent potential improvements and
+    opportunities for more detailed technical documentation.
+  </p>
+
+  <div class="grid">
+    <div class="card"><strong>Responsive interface</strong><p>Further improve usability across mobile, tablet, and desktop.</p></div>
+    <div class="card"><strong>Worker verification</strong><p>Document verification procedures and administrative processes.</p></div>
+    <div class="card"><strong>Service request lifecycle</strong><p>Define request states, transitions, and user responsibilities.</p></div>
+    <div class="card"><strong>Payment workflow</strong><p>Document pricing, payment processing, and transaction functionality.</p></div>
+    <div class="card"><strong>Security and privacy</strong><p>Provide further documentation of authentication and privacy controls.</p></div>
+    <div class="card"><strong>Administrative procedures</strong><p>Expand moderation and account-management documentation.</p></div>
+  </div>
+
+  <div class="notice">
+    These are proposed improvements, not claims that the corresponding
+    functionality is already implemented.
+  </div>
+</section>
+
+<!-- 11 CONTRIBUTORS -->
+
+<section class="content-section" id="contributors">
+  <div class="section-head">
+    <div><h2>Project contributors</h2><p>11 / Team information</p></div>
+    <span class="section-badge">CONTRIBUTORS</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <strong>Salman Ahsan</strong>
+      <p><a href="mailto:salmanahsan@iut-dhaka.edu">salmanahsan@iut-dhaka.edu</a></p>
+    </div>
+
+    <div class="card">
+      <strong>Md. Muktadir Mazumder</strong>
+      <p><a href="mailto:muktadir@iut-dhaka.edu">muktadir@iut-dhaka.edu</a></p>
+    </div>
+
+    <div class="card">
+      <strong>Ahnaf Akib</strong>
+      <p><a href="mailto:ahnafakib@iut-dhaka.edu">ahnafakib@iut-dhaka.edu</a></p>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Project support:</strong>
+    For setup-related questions, contact
+    <a href="mailto:ahnafakib@iut-dhaka.edu">ahnafakib@iut-dhaka.edu</a>.
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="footer">
+  MeSeeks · Technical Documentation · Web Application
+  <br>
+  <a href="#doc-map">Explore documentation map ↑</a>
+</footer>
+
+<button class="back-top" id="backTop"
+        aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+/* 1. DOCUMENTATION SEARCH */
+
+const searchInput = document.getElementById("navSearch");
+const sidebarLinks = [...document.querySelectorAll("#sidebarNav a")];
+
+searchInput.addEventListener("input", function () {
+  const query = this.value.toLowerCase().trim();
+
+  sidebarLinks.forEach(link => {
+    const matches = link.textContent.toLowerCase().includes(query);
+    link.style.display = matches ? "flex" : "none";
+  });
+});
+
+/* 2. MOBILE SECTION NAVIGATION */
+
+document.getElementById("mobileNav").addEventListener("change", function(){
+  if(this.value){
+    document.querySelector(this.value)?.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+    this.value = "";
+  }
+});
+
+/* 3. ACTIVE SIDEBAR SECTION */
+
+const sections = [...document.querySelectorAll("main section.content-section")];
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      sidebarLinks.forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + entry.target.id
+        );
+      });
+    }
+  });
+},{
+  rootMargin:"-20% 0px -65% 0px"
+});
+
+sections.forEach(section => observer.observe(section));
+
+/* 4. READING PROGRESS */
+
+const progress = document.getElementById("progress");
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const percent = scrollable > 0
+    ? (window.scrollY / scrollable) * 100
+    : 0;
+
+  progress.style.width = percent + "%";
+
+  backTop.classList.toggle("show", window.scrollY > 450);
+});
+
+/* 5. BACK TO TOP */
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+});
+</script>
+
+</body>
+</html>
